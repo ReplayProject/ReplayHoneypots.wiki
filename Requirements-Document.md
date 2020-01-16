@@ -20,19 +20,22 @@ In task 1, we will be adding the following features for to the existing honeypot
 
 **1.3**: Each honeypot shall allow connections and simulate protocols from different layers
 * **1.3.1**: Fully participate in layer 1-3 traffic to appear as normal network device
-* **1.3.2**: Engage in TCP, UDP and ICMP traffic and
+* **1.3.2**: Engage in TCP, UDP and ICMP traffic
 * **1.3.3**: Replay recorded “payload” after successful connection (e.g. after TCP 3-way Handshake)
 * **1.3.4**: Stretch Goal #2: Engage in commonly used encrypted protocols that Nmap supports, such as TLS
 
 **1.4**: Each honeypot shall have data collection capabilities to be able to detect when it’s scanned or connected to and report the follow information to the central management system:
-* **1.4.1**: Hostname
-* **1.4.2**: Timestamp
-* **1.4.3**: Source and destination port
-* **1.4.4**: Protocol
-* **1.4.5**: Source and destination IP
-* **1.4.6**: Type of connection (e.g. 2-way Handshake only)
+* Hostname
+* Timestamp
+* Source and destination port
+* Protocol
+* Source and destination IP
+* Type of connection (e.g. 2-way Handshake only)
 
-**1.5**: Each honeypot shall be able to detect and log all network traffic, including terminated TCP connection attempts. Log creation and retention on the honeypot shall be configurable to allow the exclusion of unnecessary logs through the “whitelisting” of specific network traffic or sources.
+**1.5**: Each honeypot shall be able to detect and log all network traffic.  This includes: 
+* **1.5.1**: Terminated TCP connection attempts 
+* **1.5.2**: Dynamic Log creation and retention
+* **1.5.3**: Exclusion of unnecessary logs through the “whitelisting” of specific network traffic or sources.
 
 **1.6**: The Honeypots Management Interface, used for health monitoring, logging and configuration shall be hidden from adversaries’ scans (e.g. separate interface).
 
