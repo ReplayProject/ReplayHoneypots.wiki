@@ -59,10 +59,10 @@ NFR1: This system shall be able to deploy honeypots on virtual hosts using all k
 
 In task 3, we will be adding the following features to the honeypot management system:
 
-**3.1** Honeypot Monitoring: Using MHN, create an overview of Honeypots that are deployed and display basic health/performance information (e.g. Online/Offline, Error Messages, Configuration).
+**3.1** Honeypot Monitoring: The system shall display an overview of deployed Honeypots as well as performance information (e.g. Online/Offline, Error Messages, Configuration).
 
-**3.2** Log Collection: Using MHN, collect event logs from active Honeypots. Define and implement event log format that can be extended in later phases of the project. Make Logs available for collection by an external SIEM
+**3.2** Log Collection: The system shall collect logs from active Honeypots. Logs should be implemented in a flexible format (to be fleshed out later) that may change based on future needs. Logs shall be available for collection by an external SIEM.
 
-**3.3** Alerting: Create Alerts based on collected Logs and present them in the MHN GUI. Define and implement an alert format that can be extended in later phases of the project. Make Alerts available for collection by an external SIEM. In order to prevent false positives, (What’s meant here?)
+**3.3** Alerting: The system shall display alerts based on collected logs and present them in the MHN GUI. Alerts should be implemented in a flexible format (to be fleshed out later) so that they may change in the future. Alerts shall be available for collection by an external SIEM.
 
-**3.4** Configuration Management: Using MHN, create a way to centrally manage configuration of Honeypots. This function needs to support the viewing of configuration and allow for changes (e.g. change of payload, port or hostname), it also needs to support export and import of configuration
+**3.4** Configuration Management: Honeypots shall be centrally managed through one interface, allowing viewing of configurations and changing of individual honeypots. Additionally, this should allow for importing/exporting of configuration setups.
