@@ -61,8 +61,8 @@ In task 3, we will be adding the following features to the honeypot management s
 
 **3.1** Honeypot Monitoring: Using MHN, create an overview of Honeypots that are deployed and display basic health/performance information (e.g. Online/Offline, Error Messages, Configuration).
 
-**3.2 ** Log Collection: Using MHN, collect event logs from active Honeypots. Define and implement event log format that can be extended in later phases of the project. Make Logs available for collection by an external SIEM
+**3.2** Log Collection: Using MHN, collect event logs from active Honeypots. Define and implement event log format that can be extended in later phases of the project. Make Logs available for collection by an external SIEM
 
-**3.3 ** Alerting: Create Alerts based on collected Logs and present them in the MHN GUI. Define and implement an alert format that can be extended in later phases of the project. Make Alerts available for collection by an external SIEM. In order to prevent false positives, (What’s meant here?)
+**3.3** Alerting: Create Alerts based on collected Logs and present them in the MHN GUI. Define and implement an alert format that can be extended in later phases of the project. Make Alerts available for collection by an external SIEM. In order to prevent false positives, (What’s meant here?)
 
-** 3.4 ** Configuration Management: Using MHN, create a way to centrally manage configuration of Honeypots. This function needs to support the viewing of configuration and allow for changes (e.g. change of payload, port or hostname), it also needs to support export and import of configuration
+**3.4** Configuration Management: Using MHN, create a way to centrally manage configuration of Honeypots. This function needs to support the viewing of configuration and allow for changes (e.g. change of payload, port or hostname), it also needs to support export and import of configuration
