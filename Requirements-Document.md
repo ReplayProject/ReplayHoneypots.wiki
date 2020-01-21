@@ -45,6 +45,7 @@ In task 1, we will be adding the following features for to the existing honeypot
  
 # Task 2
 
+(SECTION IN PROGRESS)
 In task 2, we will be developing an automated configuration and deployment tool.
 
 NFR1: This system shall be able to deploy honeypots on virtual hosts using all kinds of virtualization technologies and support a wide variety of hardware such as Server, Arduino Boards or Raspberry Pis
