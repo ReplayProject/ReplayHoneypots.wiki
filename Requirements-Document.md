@@ -49,8 +49,6 @@ In task 1, we will be adding the following features for to the existing honeypot
 
 In task 2, we will be developing an automated configuration and deployment tool.
 
-NFR1: This system shall be able to deploy honeypots on virtual hosts using all kinds of virtualization technologies and support a wide variety of hardware such as Server, Arduino Boards or Raspberry Pis
-
 **2.1** The automated tool shall move the honeypot source files to the desired host. This including setting up the configuration path.  
 
 **2.2** The automated tool shall configure the virtual environment to run.  This includes installing needed libraries and setting up privileges.
@@ -73,3 +71,15 @@ In task 3, we will be adding the following features to the honeypot management s
 **3.3** Alerting: The system shall display alerts based on collected logs and present them in the MHN GUI. Alerts should be implemented in a flexible format (to be fleshed out later) so that they may change in the future. Alerts shall be available for collection by an external SIEM.
 
 **3.4** Configuration Management: Honeypots shall be centrally managed through one interface, allowing viewing of configurations and changing of individual honeypots. Additionally, this should allow for the importing/exporting of configuration setups.
+
+---------------------------------------
+# Non-Functional Requirements
+
+* NFR1: This system shall be able to deploy honeypots on virtual hosts using all kinds of virtualization technologies and support a wide variety of hardware such as Server, Arduino Boards or Raspberry Pis
+
+* NFR2: The system shall be resilient to faults and a variety of network conditions. This means that errors will be logged for later analysis and the end-users will be notified when things are not working as expected.
+
+* NFR3: The system shall not unnecessarily bog down the machines they are deployed on.
+
+* NFR4: The system shall be designed with modularity in mind so that future additions to the codebase will be easier and more straightforward to make.
+
