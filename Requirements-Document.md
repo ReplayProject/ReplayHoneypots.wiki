@@ -37,6 +37,7 @@ In task 1, we will be adding the following features for to the existing honeypot
 * **1.5.1** Terminated TCP connection attempts 
 * **1.5.2** Dynamic Log creation and retention
 * **1.5.3** Exclusion of unnecessary logs through the “whitelisting” of specific network traffic or sources.
+* **1.5.4** As unexpected network and on-device conditions arise, the system will log these concerns and alert the user. In other words, the system shall be resilient.
 
 **1.6** The Honeypots Management Interface, used for health monitoring, logging and configuration shall be hidden from adversaries’ scans (e.g. separate interface).
 
