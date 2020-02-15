@@ -66,12 +66,12 @@ The purpose of this project is to complete the following 3 major tasks:
 
 # Non-Functional Requirements
 
-* NFR1: This system shall be able to deploy honeypots on virtual hosts using all kinds of virtualization technologies and support a wide variety of hardware such as Server, Arduino Boards or Raspberry Pis
+**NFR1**: This system shall be able to deploy honeypots on virtual hosts using all kinds of virtualization technologies and support a wide variety of hardware such as Server, Arduino Boards or Raspberry Pis
 
-* NFR2: The system shall be resilient to faults and a variety of network conditions. This means that errors will be logged for later analysis and the end-users will be notified when things are not working as expected.
+**NFR2**: The system shall be resilient to faults and a variety of network conditions. This means that errors will be logged for later analysis and the end-users will be notified when things are not working as expected.
 
-* NFR3: The system shall not unnecessarily bog down the machines they are deployed on.
+**NFR3**: The system shall not unnecessarily bog down the machines they are deployed on.
 
-* NFR4: The system shall be designed with modularity in mind so that future additions to the codebase will be easier and more straightforward to make.
+**NFR4**: The system shall be designed with modularity in mind so that future additions to the codebase will be easier and more straightforward to make.
 
 
