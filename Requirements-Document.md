@@ -5,7 +5,7 @@ The purpose of this project is to complete the following 3 major tasks:
 2. Create an automated configuration and deployment tool
 3. Create a centralized honeypot management to report various metrics for statistical analysis
 
-# Requirements related to Task 1
+# Requirements related to Honeypot improvements
 
 **1.1** The initial configuration of a honeypot shall be based on a Nmap scan of another system.  The honeypot should have no detectable differences from the other system. 
 
@@ -42,7 +42,7 @@ The purpose of this project is to complete the following 3 major tasks:
 
 *1.8*: Stretch Goal #4, Honeypots should be able to register with Microsoft Active Directory.
  
-# Requirements related to Task 2
+# Requirements related to Automated Configuration and deployment tool
 
 **2.1** The automated tool shall move the honeypot source files to the desired host. This including setting up the configuration path.  
 
@@ -54,7 +54,7 @@ The purpose of this project is to complete the following 3 major tasks:
 
 **2.5** The automated system shall support the management and usage of multiple configurations
 
-# Requirements related to Task 3
+# Requirements related to Honeypot management system
 
 **3.1** Honeypot Monitoring: The system shall display an overview of deployed Honeypots as well as performance information (e.g. Online/Offline, Error Messages, Configuration).
 
