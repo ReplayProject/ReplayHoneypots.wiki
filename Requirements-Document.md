@@ -7,71 +7,85 @@ The purpose of this project is to complete the following 3 major tasks:
 
 # Requirements related to Honeypot improvements
 
-**1.1** The initial configuration of a honeypot shall be based on a Nmap scan of another system.  The honeypot should have no detectable differences from the other system. 
+**1.1** The system shall be configured with an Nmap scan and set of payloads.
+- [ ] **1.1.1** The system shall extract open port numbers from an Nmap scan file.
+- [ ] **1.1.2** The system will bear no differences from the mimicked host when scanned with Nmap.
+- [ ] **1.1.3** Interacting with mimicked services will return preconfigured payloads.
+
 
 **1.2** Each honeypot shall have the following configuration options:
-- [ ] **1.2.1** Activation/deactivation of port/protocol simulation on a per-port/protocol basis
-- [ ]  **1.2.2** Configuration of IP address, hostname, MAC address
-- [ ]  **1.2.3** Configuration of dynamic “payload” to be sent after successful connection
-- [ ]  **1.2.4** Log collection and retention settings (e.g. whitelisting and local storage)
-- [ ]  *1.2.5*: Stretch Goal #1: The system may have the ability to obtain DHCP configuration 
+- [ ] **1.2.1** Each open port on the system shall be able to be activated and deactivated.
+- [ ] **1.2.2** The system shall allow logging to be toggled for each open port on it.
+- [ ] **1.2.3** The system shall allow logging to be toggled for each supported protocol.
+- [ ] **1.2.4** The system shall allow configuration for the IP address of a honeypot
+- [ ] **1.2.5** The system shall allow configuration for the MAC address of a honeypot
+- [ ] **1.2.6** The system shall allow configuration for the hostname of a honeypot
+- [ ] **1.2.7** The system shall allow configuration of payloads to be sent after successful connection on each open port 
+- [ ] **1.2.8** The system shall allow configuration of payloads to be sent after successful connection for each supported protocol
+- [ ] **1.2.9** Log collection and retention settings (e.g. whitelisting and local storage)
 
-**1.3** Each honeypot shall allow connections and simulate protocols from different layers
-- [ ]  **1.3.1** Fully participate in layer 1-3 traffic to appear as a normal network device 
-- [ ]  **1.3.2** Engage in TCP, UDP, and ICMP traffic 
-- [x]  **1.3.3** Replay recorded “payload” after successful connection (e.g. after TCP 3-way Handshake) 
-- [ ]  *1.3.4*: Stretch Goal #2: Engage in commonly used encrypted protocols that Nmap supports, such as TLS
 
-**1.4** Each honeypot shall have data collection capabilities to be able to detect when it’s scanned or connected to and report the following information to the central management system:
-- [x]  Hostname 
-- [x]  Timestamp 
-- [x]  Source and destination port 
-- [ ]  Protocol 
-- [x]  Source and destination IP 
-- [ ]  Type of connection (e.g. 2-way Handshake only) 
+**1.3** Each honeypot shall allow network connections
+- [ ] **1.3.1** Replay recorded “payload” after successful connection (e.g. after TCP 3-way Handshake) on specific port and protocol
 
-**1.5** Each honeypot shall be able to detect and log all network traffic.  This includes: 
-- [ ] **1.5.1** Terminated TCP connection attempts  
-- [ ] **1.5.2** Dynamic Log creation and retention
-- [ ] **1.5.3** Exclusion of unnecessary logs through the “whitelisting” of specific network traffic or sources. 
-- [ ] **1.5.4** As unexpected network and on-device conditions arise, the system will log these concerns and alert the user. In other words, the system shall be resilient. 
+**1.4** Each honeypot shall collect metadata from TCP/UDP packets and send it to a central management server. This metadata includes Hostname, Timestamp, Source and destination port, Protocol, Source and destination IP, Source and Destination MAC, type of connection (e.g. 2-way Handshake only)
+- [ ] **1.4.1** The system shall detect & log when a connection is attempted on an open port
+- [ ] **1.4.2** The system shall detect & log when a connection is attempted on a closed port
 
-**1.6** The Honeypots Management Interface, used for health monitoring, logging and configuration shall be hidden from adversaries’ scans (e.g. separate interface).
 
-*1.7*: Stretch Goal #3, a single hardware instance or virtual machine should be able to execute more than one honeypot in parallel using different physical or virtual network interfaces.
-
-*1.8*: Stretch Goal #4, Honeypots should be able to register with Microsoft Active Directory.
+**1.5** The honeypot system shall be able to detect and log network traffic. This traffic includes, but is not limited to: TCP, UDP, ICMP.
+- [ ] **1.5.1** The system shall record logs of traffic locally and send logs to the management server at runtime (logs get created and sent to the management server upon creation, as well as stored on-device).
+- [ ] **1.5.2** The system will be configurable to allow the exclusion of unnecessary logs through the “whitelisting” of specific network traffic or sources.
+- [ ] **1.5.3** As unexpected network and on-device conditions arise, the system will log these concerns and alert the user. In other words, the system shall be resilient.
  
 # Requirements related to Automated Configuration and deployment tool
 
-**2.1** The automated tool shall move the honeypot source files to the desired host. This including setting up the configuration path.  
+**2.1** The deployment system shall allow a user to select a visible host for honeypot deployment. 
 
-**2.2** The automated tool shall configure the virtual environment to run.  This includes installing needed libraries and setting up privileges.
+**2.2** The deployment system shall copy and set up the project’s repository on the specified host.
+- [ ] **2.2.1** The deployment system shall configure a virtual environment for the honeypot’s code. 
+- [ ] **2.2.2** The deployment system shall install all required libraries and check/setup needed privileges for the codebase to run successfully.
+- [ ] **2.2.3** The deployment system shall generate configuration files for the specific device it is deploying a honeypot on.
+- [ ] **2.2.4** The deployment system shall synchronize the honeypot’s clock with the management server
+- [ ] **2.2.5** The deployment system shall setup ssh keys so that the management system may access the honeypot at a later time
 
-**2.3** The automated tool shall trigger payload generation, and generate mimicry configuration for the target system.  
+**2.3** The deployment system shall allow the user to review the output of the setup process  
 
-**2.4** The automated tool shall integrate with the management system's deployment process. This requirement includes the viewing and modification of deployment configuration options. For example, a user may want to update the general capabilities of the honeypot or set a default payload type.
-
-**2.5** The automated system shall support the management and usage of multiple configurations
+**2.4** The deployment system shall allow the user to modify configuration options for the honeypot after the provisioning process
 
 # Requirements related to Honeypot management system
 
-**3.1** Honeypot Monitoring: The system shall display an overview of deployed Honeypots as well as performance information (e.g. Online/Offline, Error Messages, Configuration).
+**3.1** Honeypot Monitoring: The system shall display an overview of deployed Honeypots as well as performance information
+- [ ] **3.1.1** Online/Offline statuses
+- [ ] **3.1.2** Recent Error Messages
 
-**3.2** Log Collection: The system shall collect logs from active Honeypots. Logs should be implemented in a flexible format (to be fleshed out later) that may change based on future needs. Logs shall be available for collection by an external SIEM.
+**3.2** Log Collection: The system shall accrue logs received from active Honeypots.
+- [ ] **3.2.1** Log Collection: The system shall provide an interface to make logs available for collection by an external Security Information and Event Management (SIEM).
 
-**3.3** Alerting: The system shall display alerts based on collected logs and present them in the Management system web interface. Alerts should be implemented in a flexible format (to be fleshed out later) so that they may change in the future. Alerts shall be available for collection by an external SIEM.
+**3.3** Alerting: The system shall display alerts based on collected logs and present them in the RePlay Management GUI. 
+- [ ] **3.3.1** Alerting: Alerts shall be available for collection by an external SIEM.
 
-**3.4** Configuration Management: Honeypots shall be centrally managed through one interface, allowing viewing of configurations and changing of individual honeypots. Additionally, this should allow for the importing/exporting of configuration setups.
+**3.4** Configuration Management:
+- [ ] **3.4.1** Honeypot logs shall be centrally collected and made accessible through the frontend GUI.
+- [ ] **3.4.2** Honeypot status shall be centrally collected and made accessible through the frontend GUI.
+- [ ] **3.4.3** Honeypot health metrics shall be centrally collected and made accessible through the frontend GUI.
 
-# Non-Functional Requirements
+# Overall Stretch Goals
 
-**NFR1**: This system shall be able to deploy honeypots on virtual hosts using all kinds of virtualization technologies and support a wide variety of hardware such as Server, Arduino Boards or Raspberry Pis
+**SG1**: The honeypot system shall be able to obtain DHCP configuration from its network environment.
 
-**NFR2**: The system shall be resilient to faults and a variety of network conditions. This means that errors will be logged for later analysis and the end-users will be notified when things are not working as expected.
+**SG2**:  The honeypot system shall engage in commonly used encrypted protocols that Nmap supports, such as TLS.
 
-**NFR3**: The system shall not unnecessarily bog down the machines they are deployed on.
+**SG3**: The honeypot system shall be deployable multiple times on the same hardware or virtual machine (A user should be able to execute more than one honeypot in parallel using different physical or virtual network interfaces).
 
-**NFR4**: The system shall be designed with modularity in mind so that future additions to the codebase will be easier and more straightforward to make.
+**SG4**: The honeypot system should be able to register with Microsoft Active Directory.
+
+# Nonfunctional Requirements
+
+**NFR1**: This system shall be able to deploy honeypots on a variety of hardware such as (but not limited to) Virtual Machines, Raspberry Pis, or physical servers
+
+**NFR2**: The system shall utilize more than 10% of CPU capacity. This is to allow multiple honeypots to be deployed on the same host.
+
+**NFR3**: The Honeypot’s management interface shall be hidden from adversaries’ scans. More concretely, the administrative traffic of the system can be routed over a specific network interface through the system’s configuration options.
 
 
