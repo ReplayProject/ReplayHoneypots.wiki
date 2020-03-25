@@ -6,36 +6,37 @@ The purpose of this project is to complete the following 3 major tasks:
 3. Create a centralized honeypot management to report various metrics for statistical analysis
 
 # Requirements related to Honeypot improvements
+> checks as of 3-25 reflect an MVP status for a given requirement
 
 **1.1** The system shall be configured with an Nmap scan and set of payloads.
-- [ ] **1.1.1** The system shall extract open port numbers from an Nmap scan file.
+- [x] **1.1.1** The system shall extract open port numbers from an Nmap scan file.
 - [ ] **1.1.2** The system will bear no differences from the mimicked host when scanned with Nmap.
-- [ ] **1.1.3** Interacting with mimicked services will return preconfigured payloads.
+- [x] **1.1.3** Interacting with mimicked services will return preconfigured payloads.
 
 
 **1.2** Each honeypot shall have the following configuration options:
-- [ ] **1.2.1** Each open port on the system shall be able to be activated and deactivated.
+- [x] **1.2.1** Each open port on the system shall be able to be activated and deactivated.
 - [ ] **1.2.2** The system shall allow logging to be toggled for each open port on it.
 - [ ] **1.2.3** The system shall allow logging to be toggled for each supported protocol.
-- [ ] **1.2.4** The system shall allow configuration for the IP address of a honeypot
+- [x] **1.2.4** The system shall allow configuration for the IP address of a honeypot
 - [ ] **1.2.5** The system shall allow configuration for the MAC address of a honeypot
-- [ ] **1.2.6** The system shall allow configuration for the hostname of a honeypot
-- [ ] **1.2.7** The system shall allow configuration of payloads to be sent after successful connection on each open port 
+- [x] **1.2.6** The system shall allow configuration for the hostname of a honeypot
+- [x] **1.2.7** The system shall allow configuration of payloads to be sent after a successful connection on each open port 
 - [ ] **1.2.8** The system shall allow configuration of payloads to be sent after successful connection for each supported protocol
-- [ ] **1.2.9** Log collection and retention settings (e.g. whitelisting and local storage)
+- [x] **1.2.9** Log collection and retention settings (e.g. whitelisting and local storage)
 
 
 **1.3** Each honeypot shall allow network connections
-- [ ] **1.3.1** Replay recorded “payload” after successful connection (e.g. after TCP 3-way Handshake) on specific port and protocol
+- [x] **1.3.1** Replay recorded “payload” after successful connection (e.g. after TCP 3-way Handshake) on specific port and protocol
 
 **1.4** Each honeypot shall collect metadata from TCP/UDP packets and send it to a central management server. This metadata includes Hostname, Timestamp, Source and destination port, Protocol, Source and destination IP, Source and Destination MAC, type of connection (e.g. 2-way Handshake only)
-- [ ] **1.4.1** The system shall detect & log when a connection is attempted on an open port
-- [ ] **1.4.2** The system shall detect & log when a connection is attempted on a closed port
+- [x] **1.4.1** The system shall detect & log when a connection is attempted on an open port
+- [x] **1.4.2** The system shall detect & log when a connection is attempted on a closed port
 
 
 **1.5** The honeypot system shall be able to detect and log network traffic. This traffic includes, but is not limited to: TCP, UDP, ICMP.
-- [ ] **1.5.1** The system shall record logs of traffic locally and send logs to the management server at runtime (logs get created and sent to the management server upon creation, as well as stored on-device).
-- [ ] **1.5.2** The system will be configurable to allow the exclusion of unnecessary logs through the “whitelisting” of specific network traffic or sources.
+- [x] **1.5.1** The system shall record logs of traffic locally and send logs to the management server at runtime (logs get created and sent to the management server upon creation, as well as stored on-device).
+- [x] **1.5.2** The system will be configurable to allow the exclusion of unnecessary logs through the “whitelisting” of specific network traffic or sources.
 - [ ] **1.5.3** As unexpected network and on-device conditions arise, the system will log these concerns and alert the user. In other words, the system shall be resilient.
  
 # Requirements related to Automated Configuration and deployment tool
@@ -50,6 +51,7 @@ The purpose of this project is to complete the following 3 major tasks:
 - [ ] **2.2.5** The deployment system shall setup ssh keys so that the management system may access the honeypot at a later time
 
 **2.3** The deployment system shall allow the user to review the output of the setup process  
+- [x] Viewing successful output of the setup
 
 **2.4** The deployment system shall allow the user to modify configuration options for the honeypot after the provisioning process
 
@@ -66,7 +68,7 @@ The purpose of this project is to complete the following 3 major tasks:
 - [ ] **3.3.1** Alerting: Alerts shall be available for collection by an external SIEM.
 
 **3.4** Configuration Management:
-- [ ] **3.4.1** Honeypot logs shall be centrally collected and made accessible through the frontend GUI.
+- [x] **3.4.1** Honeypot logs shall be centrally collected and made accessible through the frontend GUI.
 - [ ] **3.4.2** Honeypot status shall be centrally collected and made accessible through the frontend GUI.
 - [ ] **3.4.3** Honeypot health metrics shall be centrally collected and made accessible through the frontend GUI.
 
