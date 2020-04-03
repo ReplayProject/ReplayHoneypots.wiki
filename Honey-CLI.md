@@ -21,16 +21,29 @@ Options:
   --help  Show this message and exit.
 
 Commands:
-  addhost        Add a host
-  checkstatus    Check the status of hosts
-  removehost     Remove a host
-  start          Run this CLI in interactive mode
-  starthoneypot  Start a honeypot
-  stophoneypot   Stop a honeypot
+  addhost            Add a host
+  checkstatus        Check the status of hosts
+  configurehoneypot  Configure a honeypot through a live...
+  reinstallhoneypot  Reinstall and restart a honeypot
+  removehost         Remove a host
+  start              Run this CLI in interactive mode
+  starthoneypot      Start a honeypot
+  stophoneypot       Stop a honeypot
+  uninstallhoneypot  Stop and uninstall a honeypot
   ```
 
 This is what the CLI looks like when running interactively.
 ![Replay CLI](./images/replay-cli.png)
+
+### Add Host
+### Check Status
+### Configure Honeypot
+### Reinstall Honeypot
+### Remove Host
+### Start
+### Start Honeypot
+### Stop Honeypot
+### Uninstall Honeypot
 
 ## In Progress
 - Integration with docker
