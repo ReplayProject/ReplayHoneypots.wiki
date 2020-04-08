@@ -1,10 +1,13 @@
-## Summary
+# Summary
 Deployment has been one of the quite difficult parts of this project. As of Iteration 2, we have shifted to using Docker to handle the creation, distribution, and management of images of our code. For more details on how Docker works see these links:
 - [Compose File](https://docs.docker.com/compose/compose-file/)
 - [Compose Build](https://docs.docker.com/compose/reference/build/)
 - [Configs](https://docs.docker.com/engine/swarm/configs/)
 - [Stack Deploy](https://docs.docker.com/engine/swarm/stack-deploy/)
 
+Along with the Docker functionality, we also have bash scripts attached to our CLI so honeypots can be deployed without the use of Docker. This allows users to choose whether or not they want to use Docker for their system.
+
+# Docker Implementation
 ## Design
 Docker allows us to split the different responsibilities of the system into separate containers. Right now we use a number of services (most of which are defined in detail in `docker-compose.yml`). Only the docker prefixed with "replay-" are managed by this codebase/team.
 
@@ -42,3 +45,15 @@ replay-manager provides a GUI interface to browse and export collected logs.
 - `service_deploy.sh` - deploy replay-honeypot service
 - `teardown.sh` - teardown production definition & replay-honeypot service, and remove db data
 - `viz.yml` - definition of vizualizer service
+
+# Bash Implementation
+## Design
+The management server contains a bash script called deploy.sh. This script is called through the CLI which prompts a user for the following parameters:
+
+- Keypath: The path to the SSH key for the target server
+- Remote IP: The IP address for the target server
+- Remote Name: The username for the target server
+- Remote Password: The password for the target server
+- Repository Path: The path to the tar file containing the code for the honeypot
+
+The script then uses those parameters to copy a tar file over to a remote machine where it then unzips the code and runs PortThreadManager.py, which starts the honeypot. Another script, tar_generator.sh, creates the tar file containing the code needed to run a honeypot.  
