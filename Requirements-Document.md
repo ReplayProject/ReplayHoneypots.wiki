@@ -7,7 +7,7 @@ The purpose of this project is to complete the following 3 major tasks:
 
 # Requirements 
 
-Task 1
+### Task 1
 
 **1.1** The system shall be dynamically configurable with an Nmap scan and set of payloads
 - [x] **1.1.1** The system shall extract open port numbers from an Nmap scan file
@@ -34,7 +34,7 @@ Task 1
 
 **1.4** Each honeypot shall send logged data to a central management server. These logs contain the following data:  Hostname, Timestamp, Source and Destination port, Protocol, Source and destination IP, Source and Destination MAC, Type of Connection (e.g. 2-way Handshake only)
 
-Task 2
+### Task 2
 
 **2.1** The deployment system shall allow various setup options:
 - [x] **2.1.1** The deployment system shall allow the user to add a host
@@ -59,7 +59,7 @@ Task 2
 
 **2.5** The deployment system shall alert the user when honeypot setup is finished and allow the user to review the output of the setup process. This output will include success states, error states and partial completion. {x}
 
-Task 3
+### Task 3
 
 **3.1** The frontend GUI shall display an overview of deployed Honeypots. 
 - [x] **3.1.1** The frontend GUI shall display the number of logs for each honeypot
