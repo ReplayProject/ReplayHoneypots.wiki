@@ -1,4 +1,4 @@
-Welcome to the 2020SpringTeam18 wiki!
+Welcome to the Replay Honeypots wiki!
 
 Here we document parts of the replay-honeypot and replay-manager systems.
 
