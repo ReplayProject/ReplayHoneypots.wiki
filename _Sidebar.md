@@ -1,8 +1,10 @@
 - [Home](./Home)
 - [Deployment](./Deployment)
 - [Project Flows and User Stories](./Project-Flows-and-User-Stories)
-- [Requirements Document](./Requirements-Document)
-- [Guide](./Guide)
-  - [Developers](./Developers)
-  - [Install](./Install)
-  - [Users](./Users)
+- Requirements
+  - [Phase 2](./Requirements:%20Phase-2.md)
+  - [Phase 3](./Requirements:%20Phase-3.md)
+- Guides
+  - [Developers](./Guide:%20Developers.md)
+  - [Install](./Guide:%20Install.md)
+  - [Users](./Guide:%20Users.md)
