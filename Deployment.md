@@ -11,11 +11,12 @@ images of our code. For more details on how Docker works see these links:
 
 Along with the Docker functionality, we also have bash scripts attached to our CLI so
 honeypots can be deployed without the use of Docker. This allows users to choose whether
-or not they want to use Docker for their system.
+or not they want to use Docker for their system. Note that this tends to complicate
+deployments.
 
 # Docker Implementation
 
-## Design
+## Architecture
 
 Docker allows us to split the different responsibilities of the system into separate
 containers. Right now we use a number of services (most of which are defined in detail
@@ -69,6 +70,28 @@ replay-honeypots scan configured ports/interfaces and report logs to couchdb dat
 replay-manager provides a GUI interface to browse and export collected logs.
 ```
 
+or in a slightly more visual way
+
+```sh
+            +------------------+
+            |                  |
+            |  Replay Manager  |
+            |                  |
+            +-------+-----^----+
+                    |     |
++---------------+   |     |        +--------------------+
+|               |   |     |        |                    |
+|    CouchDB    <---+     +--------+  Replay Honeypot 1 |
+| (and Fauxton) |         |        |                    |
+|               |         |        +--------------------+
++---------------+         |
+                          |        +--------------------+
+                          |        |                    |
+                          +--------+  Replay Honeypot 2 |
+                                   |                    |
+                                   +--------------------+
+```
+
 ## Scripts / Files
 
 - `docker-compose.yml` - production environment definitions
@@ -79,7 +102,7 @@ replay-manager provides a GUI interface to browse and export collected logs.
   db data
 - `viz.yml` - definition of vizualizer service
 
-# Bash Implementation
+# Bash Implementation (WIP)
 
 ## Design
 
