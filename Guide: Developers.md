@@ -4,7 +4,7 @@ Table of Contents
 - [Testing](#testing)
   - [Honeypots](#honeypots)
   - [Management Frontend](#management-frontend)
-  - [Command Line Interface](#command-line-interface)
+  - [Command Line Interface (needs reverification)](#command-line-interface-needs-reverification)
 - [Repo Structure](#repo-structure)
 - [Source files of interest](#source-files-of-interest)
   - [PortThreadManager](#portthreadmanager)
@@ -29,7 +29,7 @@ Docker also has a wonderful
 [<span class="underline">VSCode extension</span>](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-docker).
 For this guide, we will not be using docker swarm mode, but rather the
 [<span class="underline">docker-compose functionality</span>](https://docs.docker.com/compose/).
-Keep in mind you will need at least version **1.25.4**.
+Keep in mind you will need at least version **1.26.0**.
 
 Before starting this process, decide if you want to “bundle” the docker images with
 snapshots of code or if you want the containers to react to code changes. From there,
@@ -39,35 +39,32 @@ the config files and the frontend **package.json** file to reflect the fact that
 running on **localhost** or **127.0.0.1**. Optionally, you can also change the sniffer
 mode in **PorthThreadManager.py** if you are recording too many logs.
 
+Docker images are great! but it would be a huge waste of time to rebuild them each time
+we change a piece of our code. Because of that its important to familiarize yourself
+with the configuration in this repo. Using docker-compose, we can make the docker
+containers we are using more like a development environment, rather a production ready
+release of the software.
+
 1. Make sure you have docker-compose installed
 
 ```sh
 $ docker-compose version
 ```
 
-1. Pull the github repo onto your development machine
+1. Pull the github repo onto your development machine or virtual machine (VM)
 
 ```sh
-$ git clone https://github.ncsu.edu/engr-csc-sdc/2020SpringTeam18.git
+$ git clone https://github.com/ReplayProject/ReplayHoneypots.git
+# or if using ssh
+$ git clone git@github.com:ReplayProject/ReplayHoneypots.git
 
-$ cd 2020SpringTeam18
+$ cd ReplayHoneypots/
 ```
 
-3. With the repo, build the frontend so the docker container does not need to handle the
-   source files. Ensure
-   [<span class="underline">NodeJS and NPM are installed</span>](https://nodejs.org/en/)
-   and the system has been tested with node **v13.12.0**.
+3. With the repo, build the docker images source files.
 
-   1. Before build, update the public IP address (or localhost) in **package.json** to
-      that of your machine.
-
-```sh
-$ cd management/frontend/
-$ rm -rf .cache/ dist/ # optional cleanup from old builds
-$ npm i --no-package-lock # (roughly 1:30 min)
-$ npm run build # (roughly 1 min)<
-$ cd ../..
-```
+   - Before the build, update the public IP address (or localhost) in **package.json**
+     to that of your machine.
 
 4. Build the replay-manager and replay-honeypot docker images for local use
 
@@ -75,19 +72,27 @@ $ cd ../..
 $ docker-compose build --parallel
 ```
 
-1.  Launch the containers
+1.  Launch the containers, you will need to toggle the DB_URL
+    in`/management/frontend/.env`, the DB_URL the service definitions for
+    replay-honeypot in `/docker-compose.yml`, and the config for couchdb in
+    `docker-compose.override.yml`
 
 ```sh
-$ docker-compose up
+$ docker-compose up # optionally use -d to send containers to the background
 ```
 
-At this point, you should be able to see output from both containers in your terminal
-and interact with the services on your own machine. You can run step 4 with the `“-d"`
-flag to send the containers to the background.
+At this point, you should be able to see output from all containers in your terminal and
+interact with the services on your own machine. You can run step 4 with the `“-d"` flag
+to send the containers to the background. You can now attach to the containers and
+change code on the host machine, and run whatever you would like in them to experiment
+and test things.
 
-1. To stop the containers, press `Ctrl+C` one time, and when that process is done, you
+You can use docker inspect to find the empheral ports the honeypot got bound to, if you
+ping them, then logs will show up on the frontend.
+
+6. To stop the containers, press `Ctrl+C` one time, and when that process is done, you
    may use the following command to remove the networks, configs, and containers made in
-   step 4. Keep in mind that some caches for the frontend may still exist.
+   step 5. Keep in mind that some caches for the frontend may still exist.
 
 ```sh
 $ docker-compose down
@@ -104,86 +109,71 @@ python module:
 $ pip3 install -r ./requirements.txt
 ```
 
+This guide will take you through testing WITH/IN docker containers.
+
 ### Honeypots
 
-To run the tests on the honeypot’s codebase, an instance of couchdb must be running. See
-the `stack_deploy.sh` script for instructions in the install guide. After that, follow
-these steps:
+To run the tests on the honeypot’s codebase, an instance of couchdb must be running. At
+this point, you should have gone through step 5 of the beginning steps in this document.
+Also ensure that the source code has been bound to the container (see
+`docker-compose.override.yml`) After that, follow these steps:
 
-1.  Move to the **“honeypots/honeypot”** folder.
-
-```sh
-$ cd honeypots/honeypot/
-```
-
-1.  Install requirements
-
-2.  Clear out any old tests
+1. Attach to the replay-honeypot container
 
 ```sh
-$ sudo python3 -m coverage erase
+$ docker container exec -it honeypot ash
 ```
 
-1.  Run module tests
+2.  Install requirements & run tests
 
 ```sh
-$ sudo python3 -m coverage run tests.py
+$ ../../honeypot_rests.sh
+
+# if you have all requirements, you can run tests with
+$ python3 -m pytest ./test/ --cov="." -vk "not Cron"
 ```
 
-1.  Run PortThreadManager.py tests
-
-```sh
-$ sudo python3 -m coverage run PTMTests.py
-```
-
-1.  To generate a report of the coverage, you can run:
-
-```sh
-$ sudo python3 -m coverage report --omit=/usr/**/*,/home/$USER/.local/**/*
-```
-
-The coverage output as of 5-01-2020:
+The coverage output as of **7-21-2020**:
 
 ```
-Name                  Stmts  Miss Cover
+Name                   Stmts   Miss  Cover
 ------------------------------------------
-Alert.py              12     6    50%
-ConfigTunnel.py       174    19   89%
-CronInstaller.py      65     6    91%
-CronUninstaller.py    41     10   76%
-Databaser.py          52     26   50%
-LogEntry.py           17     1    94%
-NmapParser.py         31     9    71%
-Port.py               11     0    100%
-PortListener.py       28     21   25%
-PortThreadManager.py  115    90   22%
-Sniffer.py            109    22   80%
-tests.py              239    21   91%
+Alert.py                  13      7    46%
+ConfigTunnel.py           71     15    79%
+CronInstaller.py          65     57    12%
+CronUninstaller.py        41     36    12%
+Databaser.py             135     75    44%
+LogEntry.py               19      0   100%
+NmapParser.py             31      9    71%
+PortThreadManager.py     108     43    60%
+Sniffer.py               104      7    93%
+TCPPortListener.py        25      0   100%
+UDPPortListener.py        22      0   100%
+__init__.py                0      0   100%
 ------------------------------------------
-TOTAL                 894    231  74%
+TOTAL                    634    249    61%
 ```
+
+Cron is deprecated at the moment, so testing there has been disabled. Pending
+alternative solution.
 
 ### Management Frontend
 
-To test the management frontend, ensure you have
-[<span class="underline">nodejs & npm</span>](https://nodejs.org/en/) installed.
+To run the tests on the honeypot’s codebase, an instance of couchdb must be running. At
+this point, you should have gone through step 5 of the beginning steps in this document.
+Also ensure that the source code has been bound to the container (see
+`docker-compose.override.yml`) After that, follow these steps:
 
-1. Move to the **“management/frontend/”** folder
-
-```sh
-$ cd management/frontend/
-```
-
-1. Install dependencies
+1. Attach to the replay-honeypot container
 
 ```sh
-$ npm i --no-package-lock
+$ docker container exec -it manager ash
 ```
 
 3. Run tests through npm script
 
 ```sh
-$ npm test
+$ npm run test
 ```
 
 4. **_Optionally,_** you can run individual files
@@ -215,7 +205,7 @@ Coverage as of 5-01-2020 (abbreviated ):
 | login.vue            | 78.79 | 48    | 66.67 | 81.25 |
 | overview.vue         | 100   | 58.82 | 100   | 100   |
 
-### Command Line Interface
+### Command Line Interface (needs reverification)
 
 To run the CLI tests, follow these steps:
 

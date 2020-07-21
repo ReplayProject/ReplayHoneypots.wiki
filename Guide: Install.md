@@ -1,141 +1,189 @@
 Table of Contents
 
 - [Getting Started](#getting-started)
-- [Setting up the Repo & Config Setup](#setting-up-the-repo--config-setup)
-- [Management System Initial Setup](#management-system-initial-setup)
+- [Glossary](#glossary)
+  - [Manager System](#manager-system)
+  - [DB connection string](#db-connection-string)
+- [Setting up the Repo & Configuration](#setting-up-the-repo--configuration)
+- [Whole System Deployment](#whole-system-deployment)
   - [Docker Services](#docker-services)
-  - [Command Line Interface](#command-line-interface)
+  - [Command Line Interface Setup _(needs revalidation)_](#command-line-interface-setup-needs-revalidation)
 - [Honeypot Initial Setup](#honeypot-initial-setup)
   - [Prepare for Honeypot Deployment](#prepare-for-honeypot-deployment)
-  - [Docker Swarm Honeypot Deployment](#docker-swarm-honeypot-deployment)
-  - [Baremetal Honeypot Deployment](#baremetal-honeypot-deployment)
+  - [Baremetal Honeypot Deployment _(needs revalidation)_](#baremetal-honeypot-deployment-needs-revalidation)
 - [Troubleshooting](#troubleshooting)
+  - [Configuration errors](#configuration-errors)
   - [Frontend Image Build Errors](#frontend-image-build-errors)
+  - ["npm -i" is giving make errors](#npm--i-is-giving-make-errors)
   - [Honeypot Deployment Error](#honeypot-deployment-error)
+  - [Visualizer not deploying](#visualizer-not-deploying)
   - [Docker Images Not Updating](#docker-images-not-updating)
 
 ## Getting Started
 
-This guide details how to install and set up this project. Honeypots need to be run on
-debian-based linux machines that are separate from the management system. If you are
-running the project without Docker, each Honeypot needs its own machine and the machines
-need network access to the management server.
+This guide details how to install and set up this project. Honeypots need to be ran on
+debian-based linux machines. If you are running the project without Docker, each
+Honeypot needs its own machine and the machines need network access to the management
+server. This document refers to these installs as "baremetal". Some of the images we
+depend on are different for ARM architectures (and raspberry pi devices). Search the
+codebase for "ARM_DEP" where these have been noted.
 
-## Setting up the Repo & Config Setup
+> Note that the baremetal guide needs reverification.
+
+## Glossary
+
+### Manager System
+
+The system that will hold a copy of the repo, build the docker images for the honeypots
+and management, usually runs the frontend aspect of the system and act as a docker swarm
+manager node.
+
+### DB connection string
+
+A string that defines how to connect to the CouchDB instance. It is of the form
+`user:password@host:port`. When in a normal docker contianer/service, using the name of
+the service will resolve to the database. However, when services like the honeypots run
+in `host` networking mode, they must use ip addresses or `0.0.0.0` to use docker swarm
+ingress routing.
+
+---
+
+## Setting up the Repo & Configuration
 
 Steps to deploy a honeypot from scratch:
 
-1. Before you start installing the project on a debian based system, make sure you have
-   Git and Python3 installed.
+1. The first step in installing is to get a copy of the repository and dependencies,
+   make sure you have **Git** and **NodeJS** installed on your manager system with your
+   package manager.
 
-   - [<span class="underline">Git - Downloads</span>](https://git-scm.com/downloads)
+   - [<span class="underline">Git</span>](https://git-scm.com/downloads)
+   - [<span class="underline">Docker Compose</span>](https://docs.docker.com/compose/install/#install-using-pip)
+     - [For ARM](https://github.com/AppTower/docker-compose)
 
-   - [<span class="underline">Python 3.0 Release</span>](https://www.python.org/download/releases/3.0/).
+```sh
+# git
+sudo apt install git -y
+# docker-compose
+$ sudo curl -L --fail https://github.com/AppTower/docker-compose/releases/download/1.26.2/run.sh -o /usr/local/bin/docker-compose
+$ sudo chmod +x /usr/local/bin/docker-compose
+```
 
 2. On the machine you wish to deploy the honeypot on, clone the repo
 
 ```sh
-$ git clone https://github.ncsu.edu/engr-csc-sdc/2020SpringTeam18.git
+$ git clone https://github.com/ReplayProject/ReplayHoneypots.git
+# or if using ssh
+$ git clone git@github.com:ReplayProject/ReplayHoneypots.git
+
+$ cd ReplayHoneypots/
 ```
 
 3. Next, configure the credentials for the following aspects of the system. Optional
    locations are marked with the **DEV** tag. (The locations of the account configs are
    also marked with TODO statements)
    - Couchdb Admin Account - `docker-compose.yml`
-     - **Lines 10 and 11**
+     - **Lines 13 and 14**
    - Couchdb Additional Admin Accounts - `config/couch_defaults.ini`
-     - **Lines 12 and 13**
+     - **Lines 13 to 15**
    - Update the DB connection string in the following files: (**_Note, this uses the
      credentials from the previous 2 steps_**)
-     - `service_deploy.sh` **line 15** - docker script to deploy honeypots
-     - `docker-compose.override.yml` **line 49** (DEV) - service definitions for local
-       development
-     - `honeypots/honeypot/tests.py` **line 70** - file for running honeypot testing
-   - Accounts for Replay Manager UI - config/frontend_auth.json
-     - Use the management/frontend/passwordhash.sh file to generate password hashes for
-       new users, and insert these into json document
+     - `docker-compose.yml` **line 50** - docker config to deploy honeypots
+     - `management/frontend/.env` **line 2** - config for the frontend deployment
+     - `honeypots/honeypot/tests/test_all.py` **line 63** (DEV) - file for running
+       honeypot testing
+   - Default Accounts for Replay Manager UI - `config/frontend_users_seed.json`
+     - Use the 'management/frontend/passwordhash.sh' file to generate password hashes
+       for new users, and insert these into json document, if you would like to have
+       them accessible at first run. By default a single admin account is addded.
+   - Configure the public IP that the frontend will be accessed from
+     - `management/frontend/package.json` **lines 7 and 8** public url config for
+       [parcel](https://parceljs.org/)
    - Management CLI Accounts - Uses regular UNIX accounts for SSH access
      - Optionally, you can
        [<span class="underline">choose to give certain users permission</span>](https://docs.docker.com/engine/install/linux-postinstall/)
-       to manage the docker engine instance (docker swarm)
+       to manage the docker engine instance (makes handling docker much easier)
 
 ```sh
 $ sudo groupadd docker
 $ sudo usermod -aG docker $USER
 ```
 
-4 Next, you can configure the files in the “config” folder according to how you wish to
-set up the system. Please see the developers guide for details on these config files.
+4. Next, you should configure the files in the “config” folder to reflect how you wish
+   to set up the system. Please see the developers guide for details on these config
+   files. The most important file is `default_hp_config.json`. This is the base
+   configuration all honeypots will start with. Read the **Honeypot Initial Config**
+   section for suggestions how to get the file ready for your deployment.
 
-## Management System Initial Setup
+## Whole System Deployment
 
 ### Docker Services
 
 1. Follow basic
    [<span class="underline">setup for a docker swarm</span>](https://dockerswarm.rocks/)
 
-2. Check that swarm mode works with
+2. Check that swarm mode works with (you will see output about the swarm manager/worker
+   nodes)
 
 ```sh
 $ docker node ls
 ```
 
-3. Pull the github repo onto a host you want to act as a “manager”
+3. Ensure the github repo is cloned onto the manager
+
+4. Now we need to deploy the **"meta"** stack. This includes
+   - a “throwaway” **docker registry** to hold our custom images, or you can use your
+     own (_in which case, change the image URIs in the compose.yml files_)
+   - a **visualizer** service with that is the reccomended way to see swarm state
+   - we also are making a docker network for out inter-container communications
 
 ```sh
-$ git clone https://github.ncsu.edu/engr-csc-sdc/2020SpringTeam18.git
-$ cd 2020SpringTeam18
+docker network create --driver=overlay --attachable honey-infra
+$ ./meta_deploy.sh # (roughly 1 min)
 ```
 
-4. With the repo, build the frontend so the docker container does not need to handle the
-   source files. Ensure
-   [<span class="underline">NodeJS and NPM are installed</span>](https://nodejs.org/en/)
-   and the system has been tested with node **v13.12.0**.
-   - Before build, update the public IP address in **package.json** to that of your
-     machine.
+> After running this, wait a few moments, and then check that the visualizer is
+> avaliable on port 8080. Using `docker service ls` you can see the status of the
+> deployment. (if problems arise, see troubleshooting, then Google)
+
+5. Build the `replay-manager` and `replay-honeypot` docker images and push them to the
+   registry. This will take much longer the first build, due to not having a cache or
+   the dependant docker images locally. Use this time to start reading the Users Guide!
 
 ```sh
-$ cd management/frontend/
-$ rm -rf .cache/ dist/    # optional cleanup from old builds
-$ npm i --no-package-lock # (roughly 1:30 min)
-$ npm run build           # (roughly 1 min)
+$ docker-compose build --parallel # (roughly 8 mins)
+$ docker-compose push # (roughly 2 mins)
 ```
 
-5. Go back to the repo’s root folder and deploy a “throwaway” docker repository or use
-   your own (_if using your own, change the image URIs in the docker-compose.yml file_)
-   - Optionally, set up a **visualizer** service with ./viz_deploy.sh. This is
-     reccomended.
-
-```sh
-$ cd ../..
-$ ./registry_deploy.sh
-```
-
-6. Build the replay-manager and replay-honeypot docker images and push them to the
-   registry
-
-```sh
-$ docker-compose build --parallel # (roughly 4 mins)
-$ docker-compose push
-```
-
-7. Deploy the “**docker-compose.yml**” file for the
+6. Deploy the “**docker-compose.yml**” file for the
    [<span class="underline">couchdb</span>](https://couchdb.apache.org/),
    [<span class="underline">fauxton</span>](https://couchdb.apache.org/fauxton-visual-guide/index.html),
-   and replay-manager services:
+   replay-manager, and replay-honeypot services:
    - After running this script, wait until the
      [<span class="underline">`docker service ls` command</span>](https://docs.docker.com/engine/reference/commandline/service_ls/)
      shows all services as being replicated
    - You can check logs for a given service by using
      `docker service logs honey_replay-manager`
    - At this point, you should be able to see the replay manager service on port
-     **8080**
+     **8080** and the services on **8082** through viz.
 
 ```sh
 $ ./stack_deploy.sh
 ```
 
-### Command Line Interface
+At this point, you will have honeypots on all hosts, reporting to CouchDB, and a
+frontend to gather info from the database.
+
+If you want to pause/stop log collection you do not have to remove the whole stack. Just
+run this command to take down the honeypot services.
+
+```sh
+docker service rm honey_replay-honeypot
+```
+
+### Command Line Interface Setup _(needs revalidation)_
+
+This is to setup the CLI, if you are not interested in using it, you can safely skip
+this part of the install process.
 
 1. Add all hosts to “\~/.ssh/config” (optional, but makes life easier)
 
@@ -193,7 +241,7 @@ $ ./tar_generator.sh
 
 ### Prepare for Honeypot Deployment
 
-_(if config files already exist, skip this section)_
+_(if all config files already exist, skip this section)_
 
 1. Install requirements from “honeypots” folder
 
@@ -251,52 +299,7 @@ $ sudo DB_URL=”[connection string]” PortThreadManager.py -n [location of nma
 This command will create your honeypot with the custom ports from the Nmap file and
 custom responses from the pcap file.
 
-### Docker Swarm Honeypot Deployment
-
-_(honeypot initial setup required to continue)_
-
-0. _Make sure you have already built & pushed the docker image **replay-honeypot** with
-   the following command_
-
-```sh
-$ docker image ls; echo -e '\\n'; curl 127.0.0.1:5000/v2/_catalog
-```
-
-1. Create
-   [<span class="underline">docker configs</span>](https://docs.docker.com/engine/swarm/configs/)
-   for the honeypots (this will set the **TAG** env variable based on current time)
-
-```sh
-$ . create_configs.sh
-```
-
-2. Deploy the honeypot(s). Optionally, pass in the
-   [<span class="underline">number of swarm workers</span>](https://docs.docker.com/engine/swarm/how-swarm-mode-works/nodes/)
-   you want to deploy a honeypot on.
-
-```sh
-$ ./service_deploy.sh 2
-```
-
-3. There are four ways to check the status of your swarm:
-   1. Check the alerts database at
-      [<span class="underline">http://localhost:5984:/\_utils</span>](about:blank)
-   2. Check the management frontend on port **8080** to see the uptime alerts from the
-      honeypots
-   3. Check the visualizer for the swarm on port **8082**
-   4. Run the following commands to see the status of all the swarm services:
-
-```sh
-# see services status
-$ docker service ls
-# see logs coming back from all honeypots
-$ docker service logs replay-honeypot -f
-```
-
-Everything should be running at this point. Refer to the **Developers Guide** for more
-info or continue reading to see how to deploy honeypots without using Docker.
-
-### Baremetal Honeypot Deployment
+### Baremetal Honeypot Deployment _(needs revalidation)_
 
 1. After setting up the management system and a virtual machine, go to “management/cli”
 
@@ -341,17 +344,66 @@ $ python3 replay_cli.py starthoneypot
 
 ## Troubleshooting
 
+### Configuration errors
+
+If you need to reconfigure a service from a stack, then change the related config files
+or compose files. Then you will need to remove the service and redeploy the stack.
+Docker will do the heavy lifting of pushing out the configruation changed to the updated
+service. Here is an example:
+
+```sh
+# I needed to change the DB_URL for the honeypots, so I edited it, then
+docker service rm honey_replay-honeypot
+# now redeploy the stack and watch the output like normal
+./stack_deploy.sh
+```
+
 ### Frontend Image Build Errors
 
 If you get errors during a docker image build for replay-manager, ensure that the file
 “**package-lock.json**” was not created in the “management/frontend” folder. This file
 causes dependency issues when copied into the docker image.
 
+### "npm -i" is giving make errors
+
+If you get errors about make failing, there is a package of requirements to build all
+sorts of software. Installing that, fixes these errors most of the time.
+
+```sh
+# this will be different if in an alpine docker contaier (use apk and Google the syntax)
+sudo apt-get install -y build-essential
+```
+
 ### Honeypot Deployment Error
 
 If deployment seems to be having issues starting up honeypots, check that all your
-config files have the right values (particularly the **pcap_data_file** attribute in
-**honeypot.cfg**).
+config files have the right values. The most common problem here is that the honeypots
+could not connect to the database. In which case, SSH to the machine you are having
+troubles from and check the accessiblity of the database. Here are two ways to approach
+this:
+
+```sh
+curl admin:couchdb@localhost:5984 # from manager machine
+
+# Deploy a temp container and start a shell inside to debug
+docker run --name temp --rm -it --network honey-infra alpine:3 ash
+> apk add curl
+# continue debugging
+```
+
+### Visualizer not deploying
+
+If the viz service never comes up. Try running this command to troubleshoot.
+
+```sh
+$ docker stack ps meta --no-trunc
+# if no errors are showing run this until you see the service is "replicated"
+$ watch -n0 docker service ls
+# CTRL-C to exit the watch command
+```
+
+If its an architecture issue, simply swap out the image for something more fitting. See
+the file `meta.yml` for an example.
 
 ### Docker Images Not Updating
 
