@@ -10,7 +10,7 @@ Table of Contents
   - [PortThreadManager](#portthreadmanager)
   - [Sniffer](#sniffer)
   - [LogEntry](#logentry)
-  - [PortListener](#portlistener)
+  - [TCPPortListener](#tcpportlistener)
 - [APIs](#apis)
 - [Troubleshooting](#troubleshooting)
 
@@ -69,10 +69,10 @@ $ cd ReplayHoneypots/
 4. Build the replay-manager and replay-honeypot docker images for local use
 
 ```sh
-$ docker-compose build --parallel
+$ docker-compose build --parallel # (roughly 4-5 minutes first run)
 ```
 
-1.  Launch the containers, you will need to toggle the DB_URL
+5.  Launch the containers, you will need to toggle the DB_URL
     in`/management/frontend/.env`, the DB_URL the service definitions for
     replay-honeypot in `/docker-compose.yml`, and the config for couchdb in
     `docker-compose.override.yml`
@@ -82,12 +82,12 @@ $ docker-compose up # optionally use -d to send containers to the background
 ```
 
 At this point, you should be able to see output from all containers in your terminal and
-interact with the services on your own machine. You can run step 4 with the `“-d"` flag
-to send the containers to the background. You can now attach to the containers and
+interact with the services on your own machine. You can run **step 5** with the `“-d"`
+flag to send the containers to the background. You can now attach to the containers and
 change code on the host machine, and run whatever you would like in them to experiment
 and test things.
 
-You can use docker inspect to find the empheral ports the honeypot got bound to, if you
+You can use docker inspect to find the ephemeral ports the honeypot got bound to, if you
 ping them, then logs will show up on the frontend.
 
 6. To stop the containers, press `Ctrl+C` one time, and when that process is done, you
@@ -127,7 +127,7 @@ $ docker container exec -it honeypot ash
 2.  Install requirements & run tests
 
 ```sh
-$ ../../honeypot_rests.sh
+$ ../../honeypot_tests.sh
 
 # if you have all requirements, you can run tests with
 $ python3 -m pytest ./test/ --cov="." -vk "not Cron"
@@ -263,20 +263,22 @@ $ docker-compose -f blank\_machine.yml down
 
 ## Repo Structure
 
-At the top level, our repository has several bash scripts used to manage honeypots. Our
-folder structure is as follows.
+At the top level, our repository has several bash scripts used to manage honeypots, some
+other useful, but less important, ones are in the `misc_scripts` folder with comments to
+describe them. Our folder structure is as follows.
 
-**Config** — This contains data that is used to customize each honeypot. Our honeypots
-will look for a **honeypot.cfg** file in here by default to get basic configuration
-information. A **honeypot_base.cfg** file is included in each repository with a default
-layout of what information is needed in a configuration file. This .**cfg** file also
-points to a json (by default, ours is called **senddata.json**) file, which contains a
-list of ports and response information for each port. Our honeypots are made to reply to
-pokes on certain ports; this file specifies what ports and what response to use.
-**frontend_auth.json** contains login information for the frontend side of our
-application.
+**Config** — This contains data that is used to customize each honeypot and the services
+we launch with the system. Our honeypots will look for a **default_hp_config.json** file
+in here by default to get basic configuration information. This will will be copied into
+the CouchDB database and used as a template for all additional honeypots. A honeypot
+configuration filke, decides how long to delay port responses, what IP addresses and
+ports can safely be ignored in logs, and a list of ports and response information for
+each supported port & protocol. Our honeypots are made to reply to requests on certain
+ports. The **frontend_auth.json** file contains login information for the admin accounr
+on the replay-manger's frontend. This file is used as a default set of accounts that is
+copied into the datbase at first run.
 
-**Logs** — Output folder for various logs.
+**Logs** — Output folder for various logs. (deprecated)
 
 **Management** — This contains code for both our administrative command line interface
 (CLI) and the frontend. The CLI subfolder has several python files, pertaining to the
@@ -285,11 +287,10 @@ The frontend subfolder is what runs our web interface and the UI’s authenticat
 server. This is primarily for allowing users to view logs and statistics about the
 honeypots deployed within the system.
 
-**Honeypots** — This is where the majority of our honeypot code lies. The testing_config
-subfolder is similar to the high-level config folder, in that it contains configuration
-files used for tests. There are also some optional configuration files pertaining to
-docker. The honeypot subfolder (rename recommended so the structure doesn’t go
-honeypots/honeypot) is where the honeypot code is.
+**Honeypots** — This is where our honeypot logic lies. There are Docker configuration
+files that describe how to make a honeypot image. The honeypot subfolder is where the
+actual honeypot code is, and the test subfolder holds code and configurations to test
+the honeypots.
 
 ## Source files of interest
 
@@ -300,7 +301,8 @@ The main file for running our honeypots
 - Collects configuration information, runs our Sniffer class, PortListeners, and waits
   for potential updates from the management server about configuration.
 - The **getConfigData()** method is where configuration information is read from and is
-  fairly concise.
+  fairly concise. However, this eventually falls on the Databaser class to get the
+  config.
 - The **activate()** method runs the honeypot and could use a moderate refactor.
   - Code for running Sniffer and PortListener classes could be abstracted to another
     method to be better tested.
@@ -309,20 +311,15 @@ The main file for running our honeypots
     actually occur, these values will change.
 - An update-configuration alert is sent on startup. This alert could be removed in
   future iterations as it is redundant.
-- Currently supports logging **TCP/UDP/ICMP** packets and responding to TCP.
-  - Recommend adding support for responding to more traffic types. Can easily implement
-    UDP handlers by adapting PortListener (_add another init parameter for UDP vs TCP,
-    modify run() method, see
-    [<span class="underline">here</span>](https://stackoverflow.com/questions/27893804/udp-client-server-socket-in-python)
-    for reference_). Restructuring the **activate()** method would help.
+- Currently supports logging **TCP/UDP/ICMP** packets and responding to TCP/UDP.
 
 ### Sniffer
 
 This acts as a [<span class="underline">Wireshark</span>](https://www.wireshark.org/) of
-sorts in our honeypots. Any packet that goes into our honeypot is analyzed and sent to
-the database through Sniffer. The centerpiece of the program is the scapy library’s
-**sniff()** function. Pass this a filter and a processing function, and you can read
-incoming/outgoing packets.
+sorts in our honeypots. Any packet that goes into our honeypot is analyzed, filtered
+based on configuration, and sent to the database. The centerpiece of the program is the
+scapy library’s **sniff()** function. Pass this a filter and a processing function, and
+you can read incoming/outgoing packets.
 
 - Sniffer’s **self.config** has several values and could be revamped. Base mode is meant
   to be a catch-all, but the filter ignores traffic on ssh ports; this was necessary due
@@ -341,18 +338,12 @@ incoming/outgoing packets.
 This is a simple object containing packet data. Sniffer creates a new LogEntry for each
 packet it reads in and sends it off to our database.
 
-- We did not get around to adding packet lengths, though this is trivial to add. In
-  **Sniffer.save_packet()**, the length in bytes can be obtained through len(packet).
+> The Alert class is the same, but for Alert entries.
 
-### PortListener
+### TCPPortListener
 
-Contains a python socket, run by PortThreadManager. Upon receiving a packet on its
-unique port, it responds with a custom payload, specified in senddata.json.
-
-- As said before, this class currently creates python TCP sockets. It could easily be
-  adapted to also handle UDP sockets.
-- Further, the structure (a thread subclass acting on a certain network connection with
-  a response) could be copied so it can respond to ICMP and other layer 3+ packets.
+Contains a TRIO socket, run by PortThreadManager. Upon receiving a packet on its unique
+port, it responds with a custom payload, specified in the honeypot's config.
 
 **ConfigTunnel** — Encrypted TCP interface that the management server uses to
 communicate with honeypots to perform administrative tasks. The most important is
@@ -362,6 +353,8 @@ communicate with honeypots to perform administrative tasks. The most important i
 
 **NmapParser** — This contains functionality that parses an Nmap file into a json config
 file for use in a honeypot.
+
+---
 
 ## APIs
 
@@ -377,9 +370,5 @@ authentication that is used to log users into our frontend app.
 You may have to manually delete docker images or volumes to get “fresh starts”. In most
 cases, a “docker prune --all --volumes” will do the trick.
 
-Developer setup on some systems has created timing issues between the honeypot images
-and the couchdb image. We are not really sure how to fix this error at this time.
-
-Some tests may fail on systems with lots of services already running. This is a config
-difference in ports configured for tests and hosting real services on the development
-machine.
+Pay attention to how docker imaged may be failing with `docker stack ps <stack_name>`,
+sometimes there may be port conflicts between the images and the docker containers.

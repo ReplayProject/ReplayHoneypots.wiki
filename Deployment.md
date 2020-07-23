@@ -12,7 +12,8 @@ images of our code. For more details on how Docker works see these links:
 Along with the Docker functionality, we also have bash scripts attached to our CLI so
 honeypots can be deployed without the use of Docker. This allows users to choose whether
 or not they want to use Docker for their system. Note that this tends to complicate
-deployments.
+deployments, and is more unreliable due to the dependance of individual system
+conditions/environments.
 
 # Docker Implementation
 
@@ -65,7 +66,7 @@ when a sample deployment is up and running.
 ```
 replay-cli & docker manage nodes in a docker swarm.
 
-replay-honeypots scan configured ports/interfaces and report logs to couchdb databases.
+replay-honeypots scan configured ports/interfaces and report logs to couchdb database.
 
 replay-manager provides a GUI interface to browse and export collected logs.
 ```
