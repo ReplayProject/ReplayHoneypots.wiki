@@ -40,7 +40,7 @@ running on **localhost** or **127.0.0.1**. Optionally, you can also change the s
 mode in **PorthThreadManager.py** if you are recording too many logs.
 
 Docker images are great! but it would be a huge waste of time to rebuild them each time
-we change a piece of our code. Because of that its important to familiarize yourself
+we change a piece of our code. Because of that, it is important to familiarize yourself
 with the configuration in this repo. Using docker-compose, we can make the docker
 containers we are using more like a development environment, rather a production ready
 release of the software.
@@ -90,7 +90,7 @@ and test things.
 You can use docker inspect to find the ephemeral ports the honeypot got bound to, if you
 ping them, then logs will show up on the frontend.
 
-6. To stop the containers, press `Ctrl+C` one time, and when that process is done, you
+6. To stop the containers, press `Ctrl+C` one time, and when the process is done, you
    may use the following command to remove the networks, configs, and containers made in
    step 5. Keep in mind that some caches for the frontend may still exist.
 
@@ -271,12 +271,12 @@ describe them. Our folder structure is as follows.
 we launch with the system. Our honeypots will look for a **default_hp_config.json** file
 in here by default to get basic configuration information. This will will be copied into
 the CouchDB database and used as a template for all additional honeypots. A honeypot
-configuration filke, decides how long to delay port responses, what IP addresses and
+configuration file, decides how long to delay port responses, what IP addresses and
 ports can safely be ignored in logs, and a list of ports and response information for
 each supported port & protocol. Our honeypots are made to reply to requests on certain
-ports. The **frontend_auth.json** file contains login information for the admin accounr
+ports. The **frontend_auth.json** file contains login information for the admin account
 on the replay-manger's frontend. This file is used as a default set of accounts that is
-copied into the datbase at first run.
+copied into the database at first run.
 
 **Logs** — Output folder for various logs. (deprecated)
 
@@ -370,5 +370,6 @@ authentication that is used to log users into our frontend app.
 You may have to manually delete docker images or volumes to get “fresh starts”. In most
 cases, a “docker prune --all --volumes” will do the trick.
 
-Pay attention to how docker imaged may be failing with `docker stack ps <stack_name>`,
-sometimes there may be port conflicts between the images and the docker containers.
+Pay attention to how docker containers may be failing with
+`docker stack ps <stack_name>`, sometimes there may be port conflicts between the images
+and the docker containers.

@@ -39,7 +39,7 @@ This service runs the honeypot code and reports logs to a configurable
 This service runs the database(s) for the project. Honeypots can be configured to write
 logs directly to the management system's couchDB, or to have a couchdb instance locally
 which will [replicate](https://docs.couchdb.org/en/stable/replication/intro.html) logs
-to the management sytem.
+to the management system.
 
 > Documentation for this feature coming soon.
 

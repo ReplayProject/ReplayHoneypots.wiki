@@ -24,11 +24,11 @@ Table of Contents
 This guide details how to install and set up this project. Honeypots need to be ran on
 debian-based linux machines. If you are running the project without Docker, each
 Honeypot needs its own machine and the machines need network access to the management
-server. This document refers to these installs as "baremetal". Some of the images we
+server. This document refers to these installs as "bare metal". Some of the images we
 depend on are different for ARM architectures (and raspberry pi devices). Search the
 codebase for "ARM_DEP" where these have been noted.
 
-> Note that the baremetal guide needs reverification.
+> Note, that the bare metal guide needs reverification.
 
 ## Glossary
 
@@ -41,7 +41,7 @@ manager node.
 ### DB connection string
 
 A string that defines how to connect to the CouchDB instance. It is of the form
-`user:password@host:port`. When in a normal docker contianer/service, using the name of
+`user:password@host:port`. When in a normal docker container/service, using the name of
 the service will resolve to the database. However, when services like the honeypots run
 in `host` networking mode, they must use ip addresses or `0.0.0.0` to use docker swarm
 ingress routing.
@@ -94,7 +94,7 @@ $ cd ReplayHoneypots/
    - Default Accounts for Replay Manager UI - `config/frontend_users_seed.json`
      - Use the 'management/frontend/passwordhash.sh' file to generate password hashes
        for new users, and insert these into json document, if you would like to have
-       them accessible at first run. By default a single admin account is addded.
+       them accessible at first run. By default a single admin account is added.
    - Configure the public IP that the frontend will be accessed from
      - `management/frontend/package.json` **lines 7 and 8** public url config for
        [parcel](https://parceljs.org/)
@@ -128,12 +128,12 @@ $ sudo usermod -aG docker $USER
 $ docker node ls
 ```
 
-3. Ensure the github repo is cloned onto the manager
+3. Ensure the github repo is cloned into the manager
 
 4. Now we need to deploy the **"meta"** stack. This includes
    - a “throwaway” **docker registry** to hold our custom images, or you can use your
      own (_in which case, change the image URIs in the compose.yml files_)
-   - a **visualizer** service with that is the reccomended way to see swarm state
+   - a **visualizer** service with that is the recommended way to see swarm state
    - we also are making a docker network for out inter-container communications
 
 ```sh
@@ -142,7 +142,7 @@ $ ./meta_deploy.sh # (roughly 1 min)
 ```
 
 > After running this, wait a few moments, and then check that the visualizer is
-> avaliable on port 8080. Using `docker service ls` you can see the status of the
+> available on port 8080. Using `docker service ls` you can see the status of the
 > deployment. (if problems arise, see troubleshooting, then Google)
 
 5. Build the `replay-manager` and `replay-honeypot` docker images and push them to the
@@ -348,7 +348,7 @@ $ python3 replay_cli.py starthoneypot
 
 If you need to reconfigure a service from a stack, then change the related config files
 or compose files. Then you will need to remove the service and redeploy the stack.
-Docker will do the heavy lifting of pushing out the configruation changed to the updated
+Docker will do the heavy lifting of pushing out the configuration changes to the updated
 service. Here is an example:
 
 ```sh
@@ -379,8 +379,8 @@ sudo apt-get install -y build-essential
 If deployment seems to be having issues starting up honeypots, check that all your
 config files have the right values. The most common problem here is that the honeypots
 could not connect to the database. In which case, SSH to the machine you are having
-troubles from and check the accessiblity of the database. Here are two ways to approach
-this:
+troubles from and check the accessibility of the database. There are two ways to
+approach this:
 
 ```sh
 curl admin:couchdb@localhost:5984 # from manager machine

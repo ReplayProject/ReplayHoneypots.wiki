@@ -44,46 +44,64 @@ the install guide.
 
 Once you have accounts for couchdb, the interface, and the replay frontend, continue to
 the next step. Right now, the only way to change your account details is through
-administrative configuration on the backend. Proceed to the login page on port **8080**.
+administrative configuration on the database side of things. Proceed to the login page
+on port **8080**.
 
-![](./images/user_guide/image1.png)
+![login page](./images/user_guide/1_login_page.png)
 
 ### Dashboards
 
 After login, you will see a list of honeypots in your system and some graphs that show
-the time distribution of the last few logs. You can change the number of logs with the
-on-screen buttons.
+the logs' time distribution of the last active time period. You can change this time
+period with the selections on screen. The way this works, is you define a time period
+(say 2 hours), this page will then show you the time distribution of logs on **each**
+honeypot, with your specified time range ending on the most recent recorded log. If the
+most recent log for a device is 2 days ago, then the graph will show the 2 hours
+preceeding the most recent log. This process is repeated for each device.
 
-![](./images/user_guide/image3.png)
+![general dashboard](./images/user_guide/2_general_dashboard.png)
 
 ### Alerts
 
 The next page of importance is the Alerts page. Here you can see alerts from your
 honeypots and dig into the details of those alerts with the JSON viewer.
 
-![](./images/user_guide/image5.png)
+![alerts page](./images/user_guide/alerts_page.png)
 
 ### Logs
 
-To view logs, click any of the links under the Dashboards header.
+To view the details of a specific honeypot, click any of the links under the Dashboards
+header in the navigation menu (left side of screen).
 
-These log pages all operate in the same way - you can scroll, paginate, and search.
+These `details` pages all have the same layouts and options (with the exception of the
+Aggregate page):
 
-![](./images/user_guide/image4.png)
+- the top section gives you basic info on the device
+- the graph section allows you to drill down to specific timeframes to see the activity
+  logged by the device
+- the datatable section lets you you can scroll, paginate, and search the logs the
+  device has recorded
 
-###
+> Please note that the search function takes quite a long time if there are many logs
+> for the device. This needs to be researched more.
+
+![device details view](./images/user_guide/3_details_page.png)
+
+There has been some confusion surrounding the `Specificity button`, you use this button
+to reduce the number of points on the graph and group them together.
+
+![device details gif](./images/gifs/details_view.gif)
 
 ### About
 
-To see an overview of recent logs, click the About link in the nav bar.
+To see an overview of recent logs, click the About link in the navbar. Here you can
+choose between specific honeypots and an amount of recent logs to analyze.
 
-![](./images/user_guide/image2.png)
+![about page](./images/user_guide/4_about_page.png)
 
 On this page, you can see overviews on the recent logs. By default, the page will only
 show the top 5 listings in each category. The **Toggle All** button will show you the
 rest.
-
-###
 
 ### Helpful Links & Resources
 
@@ -94,7 +112,7 @@ leads to the documentation for CouchDB.
 
 **Note:** PouchDB is the way the frontend talks to the main CouchDB.
 
-![](./images/user_guide/image6.png)
+![helpful links](./images/user_guide/5_helpful_links.png)
 
 ## Command Line Interface
 
