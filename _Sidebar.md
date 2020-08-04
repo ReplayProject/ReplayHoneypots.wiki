@@ -1,7 +1,7 @@
 - [Home](./Home)
 - [Deployment](./Deployment)
 - Requirements
-  - [Phase 2]([./Requirements:-Phase-2))
+  - [Phase 2](./Requirements:-Phase-2)
   - [Phase 3](./Requirements:-Phase-3)
 - Guides
   - [Developers](./Guide:-Developers)
