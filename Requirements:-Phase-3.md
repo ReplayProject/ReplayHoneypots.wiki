@@ -1,5 +1,3 @@
-# Requirements Phase 3
-
 ### Task 1 - Config Generation Tool
 
 - [ ] **1.1** Given a NMAP scan and a related PCAP file, the system must generate a port
