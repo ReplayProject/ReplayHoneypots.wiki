@@ -1,15 +1,12 @@
 Welcome to the Replay Honeypots wiki!
 
-Here we document parts of the replay-honeypot and replay-manager systems.
-
-<img src="./images/pooh.jpg" alt="honeypot-icon" width="250" height="250">
+Here we document parts of the `replay-honeypot` and `replay-manager` systems.
 
 ---
 
 ## Network Environment
 
-Shown below is a diagram of the networking environment that we have setup for the
-development and testing of this system.
+Shown below is a diagram of the networking environment that we have setup for the development and testing of this system.
 
 ![Network Arch](images/network-arch.png)
 
