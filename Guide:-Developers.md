@@ -373,3 +373,8 @@ cases, a “docker prune --all --volumes” will do the trick.
 Pay attention to how docker containers may be failing with
 `docker stack ps <stack_name>`, sometimes there may be port conflicts between the images
 and the docker containers.
+
+If the testing suites are not passing there are three things to do depending on the specific tests and type of failure.
+1. Edit the honeypot/manager code and rerun the tests suite
+2. Edit the Dockerfiles, `docker-compose down`, rebuild the images, `docker-compose up -d`
+3. Edit docker-compose files and environment variables, `docker-compose down`, `docker-compose up -d`
