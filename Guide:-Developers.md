@@ -127,7 +127,7 @@ $ docker container exec -it honeypot ash
 2.  Install requirements & run tests
 
 ```sh
-$ ../../honeypot_tests.sh
+$ ../../misc_scripts/honeypot_tests.sh 
 
 # if you have all requirements, you can run tests with
 $ python3 -m pytest ./test/ --cov="." -vk "not Cron"
