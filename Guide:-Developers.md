@@ -45,7 +45,7 @@ with the configuration in this repo. Using docker-compose, we can make the docke
 containers we are using more like a development environment, rather a production ready
 release of the software.
 
-1. Make sure you have docker-compose installed
+0. Make sure you have docker-compose installed
 
 ```sh
 $ docker-compose version
