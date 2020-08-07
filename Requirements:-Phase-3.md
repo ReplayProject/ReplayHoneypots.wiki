@@ -16,10 +16,10 @@
 
 - [ ] **2.2** At initial handshake with the Management System, the system must assign
       the honeypot the following data:
-  - [ ] **2.2.1** a universally unique ID (UUID)
-  - [ ] **2.2.2** creation timestamp
+  - [x] **2.2.1** a universally unique ID (UUID)
+  - [x] **2.2.2** creation timestamp
   - [ ] **2.2.3** certificate for later commands / configuration communications (TLS)
-- [ ] **2.3** The system must identify all logs & network interactions with its UUID.
+- [x] **2.3** The system must identify all logs & network interactions with its UUID.
 - [ ] **2.4** The system must support available "modules" being selected/deselected
       through configuration.
 - [ ] **2.5** The system will only require the configurations to support **enabled**
@@ -31,8 +31,8 @@
 
 ### Task 3 - Local Authentication Rework
 
-- [ ] **3.1** The system must support database backed, local authentication.
-  - [ ] **3.1.1** The system's local authentication must use sensible & standard methods
+- [x] **3.1** The system must support database backed, local authentication.
+  - [x] **3.1.1** The system's local authentication must use sensible & standard methods
         for password hashing.
   - [ ] **3.1.2** The system's local authentication must use sensible & standard methods
         for all user data stored in the database.
@@ -105,7 +105,7 @@
 
 - [ ] **6.1** The system must keep a log of administrative actions taken in a partition
       of the database.
-- [ ] **6.2** The system must support having a redundant / collaborative management
+- [x] **6.2** The system must support having a redundant / collaborative management
       database.
 - [ ] **6.3** The system must pull honeypot configurations from device groups of the
       following types
@@ -113,8 +113,7 @@
   - [ ] **6.3.1** Management Groups - where does this device (UUID) report to
   - [ ] **6.3.2** Response Groups - what kind of responses do I give incoming traffic
   - [ ] **6.3.3** Allow Groups - what traffic (ports & IPs) do I ignore
-
-  (Individual configs are not a requirement)
+  - [x] **6.3.4** UUID "Groups" - device specific configuration
 
 ---
 
