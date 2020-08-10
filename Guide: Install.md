@@ -3,7 +3,7 @@ Table of Contents
 - [Getting Started](#getting-started)
 - [Glossary](#glossary)
   - [Manager System](#manager-system)
-  - [DB connection string](#db-connection-string)
+  - [DB Connection String](#db-connection-string)
 - [Setting up the Repo & Configuration](#setting-up-the-repo--configuration)
 - [Whole System Deployment](#whole-system-deployment)
   - [Docker Services](#docker-services)
@@ -35,16 +35,16 @@ codebase for "ARM_DEP" where these have been noted.
 ### Manager System
 
 The system that will hold a copy of the repo, build the docker images for the honeypots
-and management, usually runs the frontend aspect of the system and act as a docker swarm
-manager node.
+and management, usually runs the frontend aspect of the system, and acts as a docker
+swarm manager node.
 
-### DB connection string
+### DB Connection String
 
 A string that defines how to connect to the CouchDB instance. It is of the form
 `user:password@host:port`. When in a normal docker container/service, using the name of
 the service will resolve to the database. However, when services like the honeypots run
 in `host` networking mode, they must use ip addresses or `0.0.0.0` to use docker swarm
-ingress routing.
+[ingress routing](https://docs.docker.com/engine/swarm/ingress/#:~:text=All%20nodes%20participate%20in%20an,task%20running%20on%20the%20node.).
 
 ---
 
@@ -109,9 +109,9 @@ $ sudo usermod -aG docker $USER
 ```
 
 4. Next, you should configure the files in the “config” folder to reflect how you wish
-   to set up the system. Please see the developers guide for details on these config
+   to set up the system. Please see the Developers Guide for details on these config
    files. The most important file is `default_hp_config.json`. This is the base
-   configuration all honeypots will start with. Read the **Honeypot Initial Config**
+   configuration with which all honeypots start. Read the **Honeypot Initial Config**
    section for suggestions how to get the file ready for your deployment.
 
 ## Whole System Deployment
@@ -121,8 +121,8 @@ $ sudo usermod -aG docker $USER
 1. Follow basic
    [<span class="underline">setup for a docker swarm</span>](https://dockerswarm.rocks/)
 
-2. Check that swarm mode works with (you will see output about the swarm manager/worker
-   nodes)
+2. Check that swarm mode works with this command (you will see output about the swarm
+   manager/worker nodes)
 
 ```sh
 $ docker node ls
@@ -133,8 +133,8 @@ $ docker node ls
 4. Now we need to deploy the **"meta"** stack. This includes
    - a “throwaway” **docker registry** to hold our custom images, or you can use your
      own (_in which case, change the image URIs in the compose.yml files_)
-   - a **visualizer** service with that is the recommended way to see swarm state
-   - we also are making a docker network for out inter-container communications
+   - a **visualizer** service that is the recommended way to see swarm's state
+   - we also are making a docker network for our inter-container communications
 
 ```sh
 docker network create --driver=overlay --attachable honey-infra
@@ -147,7 +147,7 @@ $ ./meta_deploy.sh # (roughly 1 min)
 
 5. Build the `replay-manager` and `replay-honeypot` docker images and push them to the
    registry. This will take much longer the first build, due to not having a cache or
-   the dependant docker images locally. Use this time to start reading the Users Guide!
+   the local dependent docker images. Use this time to start reading the Users Guide!
 
 ```sh
 $ docker-compose build --parallel # (roughly 8 mins)
@@ -241,7 +241,7 @@ $ ./tar_generator.sh
 
 ### Prepare for Honeypot Deployment
 
-_(if all config files already exist, skip this section)_
+_(if all config files already exists, skip this section)_
 
 1. Install requirements from “honeypots” folder
 
@@ -251,7 +251,7 @@ $ pip3 install -r requirements.txt
 
 2. Locate the IP Address of the machine you would like to mimic.
 
-3. Scan the machine with Nmap (or using existing scan output)
+3. Scan the machine with Nmap (or use existing scan output)
 
 ```sh
 $ nmap -n -A -p0-65535 -oA honeypot\_mimic $IP_ADDR
@@ -402,7 +402,7 @@ $ watch -n0 docker service ls
 # CTRL-C to exit the watch command
 ```
 
-If its an architecture issue, simply swap out the image for something more fitting. See
+If it's an architecture issue, simply swap out the image for something more fitting. See
 the file `meta.yml` for an example.
 
 ### Docker Images Not Updating

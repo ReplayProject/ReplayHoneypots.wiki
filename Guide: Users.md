@@ -31,21 +31,21 @@ Table of Contents
 This guide is intended for end users of the replay management frontend and command line
 interface (CLI). This document assumes that a successful run of the **Install Guide**
 has been performed. To find more information on how to contribute to the project, see
-the **Developer’s Guide**.
+the **Developers Guide**.
 
 ## Frontend
 
 The replay manager frontend lets you see information about your deployed honeypots.
 
 The first thing you need to do is set up an account by following the new user process in
-the install guide.
+the **Install Guide**.
 
 ### Login
 
-Once you have accounts for couchdb, the interface, and the replay frontend, continue to
-the next step. Right now, the only way to change your account details is through
-administrative configuration on the database side of things. Proceed to the login page
-on port **8080**.
+Once you have accounts for Couchdb and the replay frontend, continue to the next step.
+Right now, the only way to change your account details is through administrative
+configuration on the database side of things. Proceed to the login page on port
+**8080**.
 
 ![login page](./images/user_guide/1_login_page.png)
 
@@ -53,11 +53,11 @@ on port **8080**.
 
 After login, you will see a list of honeypots in your system and some graphs that show
 the logs' time distribution of the last active time period. You can change this time
-period with the selections on screen. The way this works, is you define a time period
-(say 2 hours), this page will then show you the time distribution of logs on **each**
-honeypot, with your specified time range ending on the most recent recorded log. If the
-most recent log for a device is 2 days ago, then the graph will show the 2 hours
-preceeding the most recent log. This process is repeated for each device.
+period with the avaliable selections. The way this works, is you define a time period
+(say 2 hours), this page will then show you the time distribution of logs, with your
+specified time range ending on the most recent recorded log. If the most recent log for
+a device is 2 days ago, then the graph will show the 2 hours preceeding the most recent
+log. This process is repeated for each device.
 
 ![general dashboard](./images/user_guide/2_general_dashboard.png)
 
@@ -70,20 +70,20 @@ honeypots and dig into the details of those alerts with the JSON viewer.
 
 ### Logs
 
-To view the details of a specific honeypot, click any of the links under the Dashboards
-header in the navigation menu (left side of screen).
+To view the details of a specific honeypot, click any of the links under the
+"Dashboards" header in the navigation menu (left side of screen).
 
-These `details` pages all have the same layouts and options (with the exception of the
+These `details` pages have the same layouts and options (with the exception of the
 Aggregate page):
 
 - the top section gives you basic info on the device
 - the graph section allows you to drill down to specific timeframes to see the activity
   logged by the device
-- the datatable section lets you you can scroll, paginate, and search the logs the
-  device has recorded
+- the datatable section lets you scroll, paginate, and search the logs the device has
+  recorded
 
 > Please note that the search function takes quite a long time if there are many logs
-> for the device. This needs to be researched more.
+> for the device. A speedup needs to be researched more before implementation.
 
 ![device details view](./images/user_guide/3_details_page.png)
 

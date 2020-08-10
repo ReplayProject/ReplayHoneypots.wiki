@@ -6,7 +6,8 @@ Here we document parts of the `replay-honeypot` and `replay-manager` systems.
 
 ## Network Environment
 
-Shown below is a diagram of the networking environment that we have setup for the development and testing of this system.
+Shown below is a diagram of the networking environment that we have setup for the
+development and testing of this system.
 
 ![Network Arch](images/network-arch.png)
 

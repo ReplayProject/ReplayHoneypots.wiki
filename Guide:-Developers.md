@@ -18,7 +18,7 @@ Table of Contents
 
 To begin development, there are two paths you can follow:
 
-1. Develop taking advantage of the features docker yields
+1. Develop taking advantage of the features Docker yields
 
 2. Develop by installing dependencies and code directly on your machine
 
@@ -29,7 +29,7 @@ Docker also has a wonderful
 [<span class="underline">VSCode extension</span>](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-docker).
 For this guide, we will not be using docker swarm mode, but rather the
 [<span class="underline">docker-compose functionality</span>](https://docs.docker.com/compose/).
-Keep in mind you will need at least version **1.26.0**.
+Keep in mind you will need at least version **1.26.0** of docker-compose.
 
 Before starting this process, decide if you want to “bundle” the docker images with
 snapshots of code or if you want the containers to react to code changes. From there,
@@ -39,7 +39,7 @@ the config files and the frontend **package.json** file to reflect the fact that
 running on **localhost** or **127.0.0.1**. Optionally, you can also change the sniffer
 mode in **PorthThreadManager.py** if you are recording too many logs.
 
-Docker images are great! but it would be a huge waste of time to rebuild them each time
+Docker images are great, but it would be a huge waste of time to rebuild them each time
 we change a piece of our code. Because of that, it is important to familiarize yourself
 with the configuration in this repo. Using docker-compose, we can make the docker
 containers we are using more like a development environment, rather a production ready
@@ -67,12 +67,12 @@ $ pip install pre-commit
 $ pre-commit install # you can run tests manually with "pre-commit run -av"
 ```
 
-3. With the repo, build the docker images source files.
+3. With the repo, prepare source files for the Docker image build step.
 
-   - Before the build, update the public IP address (or localhost) in **package.json**
-     to that of your machine.
+   - update the public IP address (or localhost) in **package.json** to that of your
+     machine (or `localhost`).
 
-4. Build the replay-manager and replay-honeypot docker images for local use
+4. Build the replay-manager and replay-honeypot Docker images for local use
 
 ```sh
 $ docker-compose build --parallel # (roughly 4-5 minutes first run)
@@ -89,12 +89,13 @@ $ docker-compose up # optionally use -d to send containers to the background
 
 At this point, you should be able to see output from all containers in your terminal and
 interact with the services on your own machine. You can run **step 5** with the `“-d"`
-flag to send the containers to the background. You can now attach to the containers and
-change code on the host machine, and run whatever you would like in them to experiment
-and test things.
+flag to send the containers to the background. You can now attach to the containers,
+change code on the host machine, and run whatever you would like to experiment and run
+tests.
 
-You can use docker inspect to find the ephemeral ports the honeypot got bound to, if you
-ping them, then logs will show up on the frontend.
+You can use `docker inspect` to find the ephemeral ports the honeypot services were
+bound to. If you ping one of these ports, then the traffic will appear on the frontend
+and in the logs.
 
 6. To stop the containers, press `Ctrl+C` one time, and when the process is done, you
    may use the following command to remove the networks, configs, and containers made in
@@ -115,12 +116,12 @@ python module:
 $ pip3 install -r ./requirements.txt
 ```
 
-This guide will take you through testing WITH/IN docker containers.
+This guide will take you through testing within Docker containers.
 
 ### Honeypots
 
-To run the tests on the honeypot’s codebase, an instance of couchdb must be running. At
-this point, you should have gone through step 5 of the beginning steps in this document.
+To run tests on the honeypot’s codebase, an instance of Couchdb must be running. At this
+point, you should have gone through **step 5** of the beginning steps in this document.
 Also ensure that the source code has been bound to the container (see
 `docker-compose.override.yml`) After that, follow these steps:
 
@@ -133,7 +134,7 @@ $ docker container exec -it honeypot ash
 2.  Install requirements & run tests
 
 ```sh
-$ ../../misc_scripts/honeypot_tests.sh 
+$ ../../misc_scripts/honeypot_tests.sh
 
 # if you have all requirements, you can run tests with
 $ python3 -m pytest ./test/ --cov="." -vk "not Cron"
@@ -165,8 +166,8 @@ alternative solution.
 
 ### Management Frontend
 
-To run the tests on the honeypot’s codebase, an instance of couchdb must be running. At
-this point, you should have gone through step 5 of the beginning steps in this document.
+To run tests on the frontend's codebase, an instance of Couchdb must be running. At this
+point, you should have gone through **step 5** of the beginning steps in this document.
 Also ensure that the source code has been bound to the container (see
 `docker-compose.override.yml`) After that, follow these steps:
 
@@ -221,7 +222,7 @@ To run the CLI tests, follow these steps:
 $ cd management/cli/test
 ```
 
-1. Start the test container
+2. Start the test container
 
 ```sh
 $ docker-compose -f blank_machine.yml up -d
@@ -231,19 +232,19 @@ Are you sure you want to continue connecting (yes/no)? yes
 openssh-server:~$ exit
 ```
 
-1. Move to the CLI folder
+3. Move to the CLI folder
 
 ```sh
 $ cd management/cli/
 ```
 
-1. Install requirements
+4. Install requirements
 
 ```sh
 $ pip3 install -r requirements.txt
 ```
 
-5. Clear out old test
+5. Clear out old tests
 
 ```sh
 $ sudo python3 -m coverage erase
@@ -270,19 +271,19 @@ $ docker-compose -f blank\_machine.yml down
 ## Repo Structure
 
 At the top level, our repository has several bash scripts used to manage honeypots, some
-other useful, but less important, ones are in the `misc_scripts` folder with comments to
-describe them. Our folder structure is as follows.
+other useful, but less important, ones are in the `misc_scripts` folder descriptive
+comments. Our folder structure is as follows.
 
 **Config** — This contains data that is used to customize each honeypot and the services
 we launch with the system. Our honeypots will look for a **default_hp_config.json** file
-in here by default to get basic configuration information. This will will be copied into
-the CouchDB database and used as a template for all additional honeypots. A honeypot
-configuration file, decides how long to delay port responses, what IP addresses and
-ports can safely be ignored in logs, and a list of ports and response information for
-each supported port & protocol. Our honeypots are made to reply to requests on certain
-ports. The **frontend_auth.json** file contains login information for the admin account
-on the replay-manger's frontend. This file is used as a default set of accounts that is
-copied into the database at first run.
+by default to get basic configuration information. This will be copied into the CouchDB
+database and used as a template for all additional honeypots. A honeypot configuration
+file, decides how long to delay port responses, what IP addresses and ports can safely
+be ignored in logs, and a list of ports and response information for each supported port
+& protocol. Our honeypots are made to reply to requests on certain ports. The
+**frontend_auth.json** file contains login information for the admin account on the
+replay-manger's frontend. This file serves as a default set of accounts that is copied
+into the database at first run.
 
 **Logs** — Output folder for various logs. (deprecated)
 
@@ -380,7 +381,11 @@ Pay attention to how docker containers may be failing with
 `docker stack ps <stack_name>`, sometimes there may be port conflicts between the images
 and the docker containers.
 
-If the testing suites are not passing there are three things to do depending on the specific tests and type of failure.
+If the testing suites are not passing there are three things to do depending on the
+specific tests and type of failure.
+
 1. Edit the honeypot/manager code and rerun the tests suite
-2. Edit the Dockerfiles, `docker-compose down`, rebuild the images, `docker-compose up -d`
-3. Edit docker-compose files and environment variables, `docker-compose down`, `docker-compose up -d`
+2. Edit the Dockerfiles, `docker-compose down`, rebuild the images,
+   `docker-compose up -d`
+3. Edit docker-compose files and environment variables, `docker-compose down`,
+   `docker-compose up -d`
