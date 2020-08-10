@@ -58,7 +58,13 @@ $ git clone https://github.com/ReplayProject/ReplayHoneypots.git
 # or if using ssh
 $ git clone git@github.com:ReplayProject/ReplayHoneypots.git
 
+# These commands setup the pre-commit checks
 $ cd ReplayHoneypots/
+$ sudo apt-get install python3-venv -y
+$ python3 -m venv env
+$ source env/bin/activate
+$ pip install pre-commit
+$ pre-commit install # you can run tests manually with "pre-commit run -av"
 ```
 
 3. With the repo, build the docker images source files.
